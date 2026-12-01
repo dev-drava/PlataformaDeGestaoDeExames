@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Resultados{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Resultados</h2>
+  <a href="{{ url_for('relatorios') }}" class="btn btn-outline-primary">Ver relatórios</a>
+</div>
+
+{% if session.get('perfil') == 'professor' %}
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-5">
+    <select name="aluno" class="form-select">
+      <option value="">Todos os alunos</option>
+      {% for aluno in alunos %}<option {{ 'selected' if aluno.nome == filtro_aluno }}>{{ aluno.nome }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-5">
+    <select name="exame" class="form-select">
+      <option value="">Todos os exames</option>
+      {% for exame in exames %}<option {{ 'selected' if exame.titulo == filtro_exame }}>{{ exame.titulo }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Filtrar</button></div>
+</form>
+{% endif %}
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Aluno</th><th>Exame</th><th>Nota (0-20)</th><th>Situação</th></tr></thead>
+      <tbody>
+        {% for resultado in resultados %}
+        <tr>
+          <td>{{ resultado.aluno }}</td><td>{{ resultado.exame }}</td><td>{{ resultado.nota }}</td>
+          <td>
+            {% if resultado.nota >= 9.5 %}<span class="badge bg-success">Aprovado</span>
+            {% else %}<span class="badge bg-danger">Reprovado</span>{% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">Sem resultados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

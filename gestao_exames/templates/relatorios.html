@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Relatórios{% endblock %}
+{% block content %}
+<h2 class="mb-3">Relatórios de notas</h2>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header">Por aluno</div>
+      <table class="table mb-0">
+        <thead><tr><th>Aluno</th><th>Provas</th><th>Média</th></tr></thead>
+        <tbody>
+          {% for linha in por_aluno %}
+          <tr><td>{{ linha.nome }}</td><td>{{ linha.provas }}</td><td>{{ linha.media }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header">Por exame</div>
+      <table class="table mb-0">
+        <thead><tr><th>Exame</th><th>Provas</th><th>Média</th></tr></thead>
+        <tbody>
+          {% for linha in por_exame %}
+          <tr><td>{{ linha.nome }}</td><td>{{ linha.provas }}</td><td>{{ linha.media }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

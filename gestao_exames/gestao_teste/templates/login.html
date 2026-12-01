@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Entrar{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="text-center mb-4"><i class="bi bi-journal-check"></i> Gestão de Exames</h3>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Utilizador</label>
+            <input type="text" name="utilizador" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Palavra-passe</label>
+            <input type="password" name="senha" class="form-control" required>
+          </div>
+          <button class="btn btn-primary w-100">Entrar</button>
+        </form>
+        <p class="text-muted small mt-3 mb-0 text-center">Teste: admin / admin &nbsp;|&nbsp; operador / operador</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

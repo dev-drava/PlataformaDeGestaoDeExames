@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Exames{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Exames</h2>
+  {% if session.get('perfil') == 'professor' %}
+  <a href="{{ url_for('exame_novo') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Novo exame</a>
+  {% endif %}
+</div>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover mb-0 align-middle">
+      <thead><tr><th>#</th><th>Título</th><th>Data</th><th>Duração</th><th>Criado por</th><th></th></tr></thead>
+      <tbody>
+        {% for exame in exames %}
+        <tr>
+          <td>{{ exame.id }}</td><td>{{ exame.titulo }}</td>
+          <td>{{ exame.data_hora_inicio }}</td><td>{{ exame.duracao_minutos }} min</td><td>{{ exame.criado_por }}</td>
+          <td class="text-end">
+            {% if session.get('perfil') == 'aluno' %}
+            <a href="{{ url_for('prova', exame_id=exame.id) }}" class="btn btn-sm btn-outline-primary">Fazer prova</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

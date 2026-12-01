@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Questões{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Banco de questões</h2>
+  {% if session.get('perfil') == 'professor' %}
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalQuestao">
+    <i class="bi bi-plus-lg"></i> Nova questão
+  </button>
+  {% endif %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0 align-middle">
+      <thead><tr><th>#</th><th>Enunciado</th><th>Disciplina</th><th>Resposta correta</th></tr></thead>
+      <tbody>
+        {% for questao in questoes %}
+        <tr>
+          <td>{{ questao.id }}</td><td>{{ questao.enunciado }}</td><td>{{ questao.disciplina }}</td>
+          <td>{{ questao.opcoes[questao.correta] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if session.get('perfil') == 'professor' %}
+<div class="modal fade" id="modalQuestao" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <form method="post" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nova questão</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body row g-3">
+        <div class="col-md-8">
+          <label class="form-label">Enunciado</label>
+          <input type="text" name="enunciado" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Disciplina</label>
+          <input type="text" name="disciplina" class="form-control" required>
+        </div>
+        {% for n in range(1, 5) %}
+        <div class="col-md-6">
+          <label class="form-label">Opção {{ n }}</label>
+          <input type="text" name="opcao{{ n }}" class="form-control" required>
+        </div>
+        {% endfor %}
+        <div class="col-md-6">
+          <label class="form-label">Opção correta</label>
+          <select name="correta" class="form-select">
+            {% for n in range(4) %}<option value="{{ n }}">Opção {{ n + 1 }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

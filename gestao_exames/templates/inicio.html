@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Painel</h2>
+<div class="row g-3 mb-4">
+  {% for titulo, valor, icone in [('Exames', totais.exames, 'journal-text'), ('Questões', totais.questoes, 'question-circle'), ('Turmas', totais.turmas, 'people'), ('Alunos', totais.alunos, 'mortarboard')] %}
+  <div class="col-6 col-lg-3">
+    <div class="card card-stat shadow-sm">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <div class="text-muted">{{ titulo }}</div>
+          <div class="fs-2 fw-bold">{{ valor }}</div>
+        </div>
+        <i class="bi bi-{{ icone }} fs-1 text-primary"></i>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Próximos exames</span>
+    {% if session.get('perfil') == 'professor' %}
+    <a href="{{ url_for('exame_novo') }}" class="btn btn-sm btn-primary">+ Novo exame</a>
+    {% endif %}
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>Título</th><th>Data</th><th>Duração</th></tr></thead>
+      <tbody>
+        {% for exame in exames %}
+        <tr>
+          <td>{{ exame.titulo }}</td><td>{{ exame.data_hora_inicio }}</td><td>{{ exame.duracao_minutos }} min</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

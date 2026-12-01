@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ exame.titulo }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h2 class="mb-0">{{ exame.titulo }}</h2>
+    <p class="text-muted">{{ exame.duracao_minutos }} minutos</p>
+  </div>
+  <div class="fs-4"><i class="bi bi-stopwatch"></i> <span id="tempo" class="badge bg-primary">--:--</span></div>
+</div>
+
+<form method="post" id="formProva">
+  <p>Aluno: <strong>{{ session.get('utilizador') }}</strong></p>
+
+  {% for questao in questoes %}
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <h6 class="mb-3">{{ loop.index }}. {{ questao.enunciado }}</h6>
+      {% for opcao in questao.opcoes %}
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="q{{ questao.id }}" id="q{{ questao.id }}o{{ loop.index0 }}" value="{{ loop.index0 }}">
+        <label class="form-check-label" for="q{{ questao.id }}o{{ loop.index0 }}">{{ opcao }}</label>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <button class="btn btn-success">Submeter prova</button>
+</form>
+
+<script>
+  let segundos = {{ exame.duracao_minutos|int }} * 60;
+  const relogio = document.getElementById('tempo');
+  function mostrarTempo() {
+    const minutos = String(Math.floor(segundos / 60)).padStart(2, '0');
+    const resto = String(segundos % 60).padStart(2, '0');
+    relogio.textContent = minutos + ':' + resto;
+    if (segundos <= 60) { relogio.className = 'badge bg-danger'; }
+  }
+  mostrarTempo();
+  setInterval(function () {
+    segundos--;
+    if (segundos <= 0) {
+      const formulario = document.getElementById('formProva');
+      if (formulario.reportValidity()) { formulario.submit(); } else { segundos = 0; mostrarTempo(); }
+      return;
+    }
+    mostrarTempo();
+  }, 1000);
+</script>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Novo exame{% endblock %}
+{% block content %}
+<h2 class="mb-3">Novo exame</h2>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label">Título</label>
+        <input type="text" name="titulo" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Disciplina</label>
+        <input type="text" name="disciplina" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Turma</label>
+        <select name="turma" class="form-select">
+          {% for turma in turmas %}<option>{{ turma.nome }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Data</label>
+        <input type="date" name="data" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Duração (minutos)</label>
+        <input type="number" name="duracao" class="form-control" min="5" value="45" required>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Novas questões</label>
+        <div id="novasQuestoes"></div>
+        <button type="button" class="btn btn-outline-primary btn-sm" onclick="adicionarQuestao()">
+          <i class="bi bi-plus-lg"></i> Adicionar questão
+        </button>
+      </div>
+
+      {% if questoes %}
+      <div class="col-12">
+        <label class="form-label">Usar questões do banco (opcional)</label>
+        <div class="list-group">
+          {% for questao in questoes %}
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="checkbox" name="questoes" value="{{ questao.id }}">
+            {{ questao.enunciado }} <span class="badge bg-secondary ms-1">{{ questao.disciplina }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="col-12">
+        <button class="btn btn-primary">Guardar</button>
+        <a href="{{ url_for('exames') }}" class="btn btn-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<template id="modeloQuestao">
+  <div class="card mb-2 questao-nova">
+    <div class="card-body row g-2">
+      <div class="col">
+        <input type="text" name="nova_enunciado" class="form-control" placeholder="Enunciado da questão" required>
+      </div>
+      <div class="col-auto">
+        <button type="button" class="btn btn-outline-danger" onclick="this.closest('.questao-nova').remove()">
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
+      <div class="w-100"></div>
+      {% for n in range(1, 5) %}
+      <div class="col-md-6">
+        <input type="text" name="nova_opcao{{ n }}" class="form-control" placeholder="Opção {{ n }}" required>
+      </div>
+      {% endfor %}
+      <div class="col-md-6">
+        <select name="nova_correta" class="form-select">
+          {% for n in range(4) %}<option value="{{ n }}">Correta: opção {{ n + 1 }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  function adicionarQuestao() {
+    const modelo = document.getElementById('modeloQuestao');
+    document.getElementById('novasQuestoes').appendChild(modelo.content.cloneNode(true));
+  }
+  adicionarQuestao();
+</script>
+{% endblock %}
